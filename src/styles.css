@@ -22,8 +22,9 @@ button { color: inherit; }
 img { display: block; max-width: 100%; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
+.store { min-height: 100vh; background: var(--paper); color: var(--ink); }
 .site-header { height: 88px; padding: 0 7.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(35 48 40 / 8%); }
-.brand { width: 128px; flex: 0 0 128px; }
+.brand { width: 128px; flex: 0 0 128px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .brand img { width: 100%; height: auto; }
 .main-nav { display: flex; gap: clamp(24px, 4vw, 62px); color: #5d645d; font-size: 12px; letter-spacing: .035em; }
 .main-nav a, .header-cta, .footer-main a { transition: color .2s ease; }
@@ -200,6 +201,7 @@ img { display: block; max-width: 100%; }
 .theme-dark .hero-caption { background: #26372d; color: #e2e5db; }
 .theme-dark .product-badge { background: #27382e; }
 .theme-dark .story-copy > p:not(.eyebrow), .theme-dark .footer-brand p { color: #bbc3b9; }
+.theme-dark .brand img, .theme-dark .footer-brand img { mix-blend-mode: screen; }
 
 @media (max-width: 850px) {
   .site-header { padding: 0 5%; }

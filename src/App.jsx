@@ -18,6 +18,8 @@ function StorePage() {
   const [filter, setFilter] = useState('Todos')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(null)
+  const [themeOverride, setThemeOverride] = useState(null)
+  const theme = themeOverride || settings.tema
 
   useEffect(() => {
     let active = true
@@ -54,9 +56,9 @@ function StorePage() {
   }
 
   return (
-    <div className={settings.tema === 'oscuro' ? 'store theme-dark' : 'store'}>
+    <div className={theme === 'oscuro' ? 'store theme-dark' : 'store'}>
       <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="D’Martínez Esmeraldas, inicio"><img src="/logo2.png" alt="D’Martínez Esmeraldas" /></a>
+        <button className="brand" type="button" onClick={() => { setThemeOverride(theme === 'oscuro' ? 'claro' : 'oscuro'); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label={`Cambiar al modo ${theme === 'oscuro' ? 'claro' : 'oscuro'}`} title={`Cambiar al modo ${theme === 'oscuro' ? 'claro' : 'oscuro'}`}><img src={theme === 'oscuro' ? '/logo1.png' : '/logo2.png'} alt="D’Martínez Esmeraldas" /></button>
         <nav className="main-nav" aria-label="Navegación principal"><a href="#interes">De tu interés</a><a href="#catalogo">Colección</a><a href="#historia">Nuestra historia</a></nav>
         <a className="header-cta" href="#catalogo">Explorar colección <span>↗</span></a>
       </header>
@@ -107,7 +109,7 @@ function StorePage() {
 
       <footer className="site-footer">
         <div className="footer-main">
-          <div className="footer-brand"><img src="/logo2.png" alt="D’Martínez Esmeraldas" /><p>Joyas para momentos<br />que se quedan contigo.</p></div>
+          <div className="footer-brand"><img src={theme === 'oscuro' ? '/logo1.png' : '/logo2.png'} alt="D’Martínez Esmeraldas" /><p>Joyas para momentos<br />que se quedan contigo.</p></div>
           <div><p className="footer-label">HABLEMOS</p><a href={settings.whatsapp ? `https://wa.me/${settings.whatsapp.replace(/\D/g, '')}` : '#catalogo'} target={settings.whatsapp ? '_blank' : undefined} rel="noreferrer">{settings.telefono || 'Escríbenos por WhatsApp'}</a>{settings.correo && <a href={`mailto:${settings.correo}`}>{settings.correo}</a>}</div>
           <div><p className="footer-label">SÍGUENOS</p>{settings.instagram && <a href={settings.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>}{settings.facebook && <a href={settings.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>}</div>
           <div><p className="footer-label">DESCUBRE</p><a href="#interes">De tu interés</a><a href="#catalogo">Nuestros productos</a></div>
