@@ -72,7 +72,7 @@ function StorePage() {
             <a className="button button-dark" href="#catalogo">Descubre la colección <span>→</span></a>
             <div className="hero-note"><span className="note-mark">✳</span><span>Hecho para perdurar.<br />Elegido para ti.</span></div>
           </div>
-          <div className="hero-visual" role="img" aria-label="Joyas con esmeraldas colombianas">
+          <div className="hero-visual" role="img" aria-label="Collar y aretes con detalles verdes">
             <div className="hero-image" />
             <div className="hero-caption"><span>PIEZAS CON ORIGEN</span><span>BOYACÁ, COLOMBIA ✳</span></div>
             <div className="hero-seal"><span>VERDE</span><b>✳</b><span>ETERNO</span></div>
