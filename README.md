@@ -1,6 +1,6 @@
 # D’Martínez Esmeraldas
 
-Tienda en React + Vite con catálogo, búsqueda, categorías, fichas de producto, consultas por WhatsApp y panel privado para administrar productos, fotos, existencias, productos destacados, colores y datos de contacto. Supabase es opcional para ver la colección de muestra; para publicar cambios y usar el panel hay que configurar el proyecto.
+Tienda en React + Vite con catálogo, búsqueda, categorías, fichas de producto, consultas por WhatsApp, panel privado y un simulador local de secuencias Retro Sync. Supabase es opcional para ver la colección de muestra; para publicar cambios y usar el panel hay que configurar el proyecto.
 
 ## Empezar
 
@@ -26,11 +26,11 @@ Tienda en React + Vite con catálogo, búsqueda, categorías, fichas de producto
 
    Desactiva el registro público de usuarios en Authentication. Solo los usuarios añadidos manualmente a `administradores` pueden modificar el catálogo o la configuración.
 
-6. Arranca la aplicación con `npm run dev` y abre la dirección que muestra Vite. Entra al panel desde **Acceso administrador** o visita `/admin`.
+6. Arranca la aplicación con `npm run dev` y abre la dirección que muestra Vite. Entra al panel desde **Acceso administrador** o visita `/admin`. El icono ✳ de la cabecera abre `/retro-sync.html`, donde puedes simular un giro, detenerlo y comparar cada resultado real (0–36) con el sector generado. Los resultados se guardan localmente en ese dispositivo.
 
 ## Compilar
 
-`npm run build` crea la versión publicable en `dist/`. El alojamiento debe servir `index.html` como fallback para rutas de la aplicación, incluida `/admin`.
+`npm run build` crea la tienda y `retro-sync.html` en `dist/`. El alojamiento debe servir `index.html` como fallback para rutas de la aplicación, incluida `/admin`, y conservar la página estática `/retro-sync.html`.
 
 ## Tablas y seguridad
 

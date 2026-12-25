@@ -60,6 +60,7 @@ function StorePage() {
       <header className="site-header">
         <button className="brand" type="button" onClick={() => { setThemeOverride(theme === 'oscuro' ? 'claro' : 'oscuro'); window.scrollTo({ top: 0, behavior: 'smooth' }) }} aria-label={`Cambiar al modo ${theme === 'oscuro' ? 'claro' : 'oscuro'}`} title={`Cambiar al modo ${theme === 'oscuro' ? 'claro' : 'oscuro'}`}><img src={theme === 'oscuro' ? '/logo1.png' : '/logo2.png'} alt="D’Martínez Esmeraldas" /></button>
         <nav className="main-nav" aria-label="Navegación principal"><a href="#interes">De tu interés</a><a href="#catalogo">Colección</a><a href="#historia">Nuestra historia</a></nav>
+        <a className="simulator-link" href="/retro-sync.html" aria-label="Abrir simulador Retro Sync" title="Simulador Retro Sync"><span aria-hidden="true">✳</span></a>
         <a className="header-cta" href="#catalogo">Explorar colección <span>↗</span></a>
       </header>
 

@@ -3,24 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0F172A">
-  <meta name="description" content="Experimento local de simulación y registro de sectores de una ruleta europea.">
-  <title>Sync · CW — Retro Sync</title>
+  <meta name="theme-color" content="#10231A">
+  <meta name="description" content="Simulador local de ruleta europea para comparar resultados aleatorios con números reales.">
+  <link rel="icon" href="/logo2.png" type="image/png">
+  <title>Retro Sync · Simulador | D’Martínez Esmeraldas</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0F172A;
-      --secondary: #131B2E;
-      --surface: #1E293B;
-      --raised: #26364B;
-      --border: #344155;
-      --amber: #D97706;
-      --gold: #F8D58B;
-      --green: #78D6A0;
-      --blue: #77B9EE;
-      --text: #E5EDF6;
-      --muted: #94A3B8;
-      --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      --bg: #0B1912;
+      --secondary: #10231A;
+      --surface: #173326;
+      --raised: #224735;
+      --border: #345441;
+      --amber: #9A7540;
+      --gold: #D9C38F;
+      --green: #9BD0A7;
+      --blue: #A9CEC6;
+      --text: #F1F1E8;
+      --muted: #A4B3A5;
+      --mono: "DM Sans", "Segoe UI", sans-serif;
       font-family: var(--mono);
       background: var(--bg);
       color: var(--text);
@@ -38,7 +39,8 @@
       place-items: center;
       padding: 22px;
       background:
-        radial-gradient(ellipse at 50% -18%, rgba(119,185,238,.12), transparent 54%),
+        radial-gradient(ellipse at 12% -10%, rgba(125,163,105,.18), transparent 48%),
+        radial-gradient(ellipse at 95% 100%, rgba(217,195,143,.08), transparent 38%),
         var(--bg);
     }
 
@@ -55,9 +57,9 @@
       min-height: 610px;
       overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 24px;
       background: var(--secondary);
-      box-shadow: 0 28px 90px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.025);
+      box-shadow: 0 28px 90px rgba(0,0,0,.36), inset 0 1px rgba(255,255,255,.035);
     }
 
     .widget::after {
@@ -66,7 +68,7 @@
       pointer-events: none;
       inset: 0;
       border-radius: inherit;
-      background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.045) 4px);
+      background: repeating-linear-gradient(0deg, transparent 0 4px, rgba(0,0,0,.018) 5px);
       content: "";
     }
 
@@ -77,28 +79,27 @@
       gap: 16px;
       padding: 15px 20px;
       border-bottom: 1px solid var(--border);
-      background: rgba(30,41,59,.72);
+      background: rgba(23,51,38,.72);
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; color: inherit; text-decoration: none; }
     .brand-mark {
       display: grid;
       flex: 0 0 38px;
       width: 38px;
       height: 38px;
       place-items: center;
-      border: 1px solid rgba(248,213,139,.48);
-      border-radius: 12px;
+      border: 1px solid rgba(217,195,143,.42);
+      border-radius: 50%;
       color: var(--gold);
-      background: #2A1F11;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -2px;
-      box-shadow: inset 0 0 18px rgba(217,119,6,.12);
+      background: #1B3829;
+      font-size: 20px;
+      box-shadow: inset 0 0 18px rgba(155,208,167,.08), 0 0 18px rgba(155,208,167,.05);
     }
 
     .brand-copy { min-width: 0; }
-    .brand-name { color: var(--text); font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+    .brand-name { color: var(--text); font-family: Georgia, serif; font-size: 15px; font-weight: 500; letter-spacing: .08em; }
+    .brand-name, .brand-extension { display: block; }
     .brand-extension {
       margin-top: 4px;
       overflow: hidden;
@@ -132,12 +133,12 @@
     .icon-button {
       width: 36px;
       height: 36px;
-      border-radius: 12px;
+      border-radius: 50%;
       background: var(--surface);
       color: var(--muted);
       font-size: 16px;
     }
-    .icon-button:hover, .add-button:hover { border-color: #66758a; background: var(--raised); color: var(--text); }
+    .icon-button:hover, .add-button:hover { border-color: #718b70; background: var(--raised); color: var(--text); }
     .icon-button:active, .send-button:active, .add-button:active { transform: scale(.96); }
 
     .content {
@@ -155,28 +156,49 @@
       flex-direction: column;
       overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      background: rgba(15,23,42,.53);
+      border-radius: 18px;
+      background: rgba(11,25,18,.53);
     }
 
     .conversation-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       padding: 12px 15px;
-      border-bottom: 1px solid rgba(52,65,85,.72);
+      border-bottom: 1px solid rgba(52,84,65,.72);
       color: var(--muted);
       font-size: 10px;
-      letter-spacing: .11em;
+      letter-spacing: .04em;
     }
 
-    .conversation-head strong { color: var(--text); font-size: 11px; font-weight: 650; letter-spacing: .04em; }
-    .chat-stream { display: flex; flex: 1; flex-direction: column; gap: 10px; overflow: auto; padding: 15px; scrollbar-color: #344155 transparent; scrollbar-width: thin; }
-    .empty-chat { margin: auto; max-width: 290px; color: #8391a5; font-size: 11px; line-height: 1.8; text-align: center; }
+    .conversation-head strong { color: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+    .conversation-title { display: grid; gap: 4px; }
+    .conversation-title span { color: var(--muted); font-size: 8px; letter-spacing: .08em; }
+    .spin-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+    .spin-button {
+      min-height: 34px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 700;
+      transition: background .16s ease, border-color .16s ease, opacity .16s ease;
+    }
+    .spin-button:hover:not(:disabled) { border-color: var(--green); background: var(--raised); }
+    .spin-button.start { border-color: rgba(155,208,167,.5); color: var(--green); }
+    .spin-button.stop { border-color: rgba(217,195,143,.38); color: var(--gold); }
+    .spin-button:disabled { cursor: not-allowed; opacity: .42; }
+    .chat-stream { display: flex; flex: 1; flex-direction: column; gap: 10px; overflow: auto; padding: 15px; scrollbar-color: #345441 transparent; scrollbar-width: thin; }
+    .empty-chat { margin: auto; max-width: 290px; color: #a0b09f; font-size: 11px; line-height: 1.8; text-align: center; }
     .message { max-width: min(86%, 440px); animation: appear .2s ease-out both; }
     .message.user { align-self: flex-end; }
     .message.system { align-self: flex-start; }
-    .message-label { margin: 0 0 4px 4px; color: #8190a4; font-size: 9px; letter-spacing: .08em; }
+    .message-label { margin: 0 0 4px 4px; color: #91a692; font-size: 9px; letter-spacing: .08em; }
     .message.user .message-label { margin-right: 4px; text-align: right; }
     .bubble {
       padding: 10px 12px;
@@ -189,8 +211,8 @@
       overflow-wrap: anywhere;
       white-space: pre-wrap;
     }
-    .message.user .bubble { border-color: rgba(119,185,238,.24); border-radius: 13px 13px 4px 13px; background: #1C3044; }
-    .message-time { margin: 4px 4px 0; color: #728198; font-size: 9px; }
+    .message.user .bubble { border-color: rgba(169,206,198,.24); border-radius: 13px 13px 4px 13px; background: #1D3B2D; }
+    .message-time { margin: 4px 4px 0; color: #859984; font-size: 9px; }
     .message.user .message-time { text-align: right; }
     .checks { color: var(--blue); letter-spacing: -4px; padding-right: 4px; }
     .message.system .bubble strong { color: var(--gold); font-weight: 650; }
@@ -203,7 +225,7 @@
       gap: 8px;
       padding: 11px;
       border-top: 1px solid var(--border);
-      background: rgba(30,41,59,.75);
+      background: rgba(23,51,38,.75);
     }
     .add-button {
       flex: 0 0 36px;
@@ -222,54 +244,54 @@
       border: 1px solid transparent;
       border-radius: 11px;
       outline: none;
-      background: #101827;
+      background: #0d1e16;
       color: var(--text);
       font-size: 11px;
     }
-    .message-input::placeholder { color: #728198; }
-    .message-input:focus { border-color: #52627a; }
+    .message-input::placeholder { color: #819581; }
+    .message-input:focus { border-color: #739475; }
     .send-button {
       flex: 0 0 38px;
       width: 38px;
       height: 38px;
-      border-color: #98600e;
+      border-color: #577b5c;
       border-radius: 12px;
-      background: #5B390D;
-      color: var(--gold);
+      background: #244b34;
+      color: var(--green);
       font-size: 15px;
     }
-    .send-button:hover { background: #71480f; }
+    .send-button:hover { background: #315d40; }
 
     .side-panel { display: flex; flex-direction: column; gap: 11px; overflow: auto; scrollbar-width: thin; }
     .sector-card {
       padding: 14px;
-      border: 1px solid rgba(217,119,6,.35);
-      border-radius: 16px;
-      background: #2A1F11;
-      box-shadow: inset 0 0 26px rgba(217,119,6,.05);
+      border: 1px solid rgba(217,195,143,.34);
+      border-radius: 17px;
+      background: linear-gradient(145deg, #263a2b, #1b3023);
+      box-shadow: inset 0 0 26px rgba(217,195,143,.045);
     }
     .section-label { color: var(--muted); font-size: 9px; letter-spacing: .1em; }
-    .sector-card .section-label { color: #D9B77D; line-height: 1.7; }
-    .sector-source { margin-top: 4px; color: #AE8A53; font-size: 9px; }
+    .sector-card .section-label { color: var(--gold); line-height: 1.7; }
+    .sector-source { margin-top: 4px; color: #b6a47a; font-size: 9px; }
     .sector-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 12px; }
     .sector-slot {
       display: grid;
       min-height: 39px;
       place-items: center;
-      border: 1px solid rgba(248,213,139,.17);
+      border: 1px solid rgba(217,195,143,.17);
       border-radius: 9px;
-      background: rgba(15,23,42,.55);
-      color: #C0AD8A;
+      background: rgba(11,25,18,.55);
+      color: #c0b99d;
       font-size: 12px;
     }
-    .sector-slot.center { border-color: rgba(248,213,139,.65); background: rgba(217,119,6,.2); color: var(--gold); font-size: 15px; font-weight: 750; box-shadow: 0 0 16px rgba(217,119,6,.1); }
-    .sector-placeholder { grid-column: 1 / -1; color: #AE8A53; font-size: 9px; line-height: 1.6; text-align: center; }
+    .sector-slot.center { border-color: rgba(217,195,143,.65); background: rgba(217,195,143,.14); color: var(--gold); font-size: 15px; font-weight: 750; box-shadow: 0 0 16px rgba(217,195,143,.1); }
+    .sector-placeholder { grid-column: 1 / -1; color: #b6a47a; font-size: 9px; line-height: 1.6; text-align: center; }
 
     .wheel-card, .data-card, .stats-card {
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: 15px;
-      background: rgba(30,41,59,.7);
+      background: rgba(23,51,38,.7);
     }
     .wheel-card { display: grid; grid-template-columns: 61px 1fr; align-items: center; gap: 10px; }
     .wheel {
@@ -278,10 +300,10 @@
       height: 59px;
       border: 1px solid #53627a;
       border-radius: 50%;
-      background: radial-gradient(circle, #26364B 0 29%, #172338 31% 57%, #344155 58% 61%, #172338 63%);
+      background: radial-gradient(circle, #35513b 0 29%, #183224 31% 57%, #56714e 58% 61%, #183224 63%);
       transition: transform 1.2s cubic-bezier(.15,.55,.16,1);
     }
-    .wheel::before { position: absolute; inset: 9px; border: 1px dashed rgba(148,163,184,.38); border-radius: 50%; content: ""; }
+    .wheel::before { position: absolute; inset: 9px; border: 1px dashed rgba(164,179,165,.38); border-radius: 50%; content: ""; }
     .wheel-ball {
       position: absolute;
       top: -3px;
@@ -298,11 +320,21 @@
     .data-card { padding: 12px; }
     .data-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
     .data-heading .section-label { color: var(--text); letter-spacing: .05em; }
-    .data-count { color: #728198; font-size: 9px; white-space: nowrap; }
+    .data-count { color: #8da18d; font-size: 9px; white-space: nowrap; }
     .number-list { display: flex; flex-wrap: wrap; gap: 5px; min-height: 22px; }
-    .number-pill { min-width: 27px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 7px; background: #172338; color: var(--gold); font-size: 10px; text-align: center; }
+    .number-pill { min-width: 27px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 7px; background: #183224; color: var(--gold); font-size: 10px; text-align: center; }
     .number-pill.real { color: var(--blue); }
-    .list-empty { color: #728198; font-size: 9px; }
+    .list-empty { color: #8da18d; font-size: 9px; line-height: 1.6; }
+    .results-card { max-height: 180px; overflow: auto; }
+    .results-list { display: grid; gap: 7px; }
+    .result-row { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: rgba(11,25,18,.42); }
+    .result-top, .result-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .result-numbers { color: var(--text); font-size: 10px; font-weight: 700; }
+    .result-numbers span { color: var(--muted); font-size: 8px; font-weight: 500; }
+    .result-outcome { font-size: 8px; font-weight: 800; letter-spacing: .06em; }
+    .result-outcome.hit { color: var(--green); }
+    .result-outcome.miss { color: #dca09a; }
+    .result-sector { overflow: hidden; color: var(--muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
     .stats-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
     .stats-main { color: var(--green); font-size: 18px; font-weight: 700; }
     .stats-sub { margin-top: 3px; color: var(--muted); font-size: 9px; }
@@ -315,12 +347,12 @@
       justify-content: space-between;
       gap: 14px;
       padding: 10px 17px 12px;
-      border-top: 1px solid rgba(52,65,85,.7);
-      color: #A98B58;
+      border-top: 1px solid rgba(52,84,65,.7);
+      color: #b6a47a;
       font-size: 9px;
       letter-spacing: .035em;
     }
-    .save-state { color: #76869a; text-align: right; }
+    .save-state { color: #8da18d; text-align: right; }
     .save-state.error { color: #F28C8C; }
     .history {
       position: absolute;
@@ -329,9 +361,9 @@
       display: flex;
       flex-direction: column;
       padding: 18px;
-      border: 1px solid #52627a;
-      border-radius: 16px;
-      background: rgba(19,27,46,.98);
+      border: 1px solid #58725b;
+      border-radius: 18px;
+      background: rgba(16,35,26,.98);
       box-shadow: 0 22px 65px rgba(0,0,0,.48);
     }
     .history[hidden] { display: none; }
@@ -363,6 +395,7 @@
       .side-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
       .sector-card { grid-column: 1 / -1; }
       .wheel-card { grid-column: 1 / -1; grid-template-columns: 61px 1fr; }
+      .results-card { grid-column: 1 / -1; }
       .stats-card { margin-top: 0; }
       .bottomline { align-items: flex-start; flex-direction: column; gap: 5px; }
       .save-state { text-align: left; }
@@ -385,15 +418,15 @@
   </style>
 </head>
 <body>
-  <main class="widget" aria-label="Experimento Retro Sync">
+  <main class="widget" aria-label="Simulador Retro Sync">
     <header class="topbar">
-      <div class="brand" aria-label="Sync CW, Proyecto Retro Sync, experimento">
-        <div class="brand-mark" aria-hidden="true">S<span style="color:#D97706">·</span>CW</div>
-        <div class="brand-copy">
-          <div class="brand-name">SYNC · CW</div>
-          <div class="brand-extension">PROYECTO: RETRO SYNC (experimento)</div>
-        </div>
-      </div>
+    <a class="brand" href="/" aria-label="Volver a la tienda D’Martínez Esmeraldas">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span class="brand-copy">
+        <span class="brand-name">D’MARTÍNEZ</span>
+        <span class="brand-extension">SIMULADOR · RETRO SYNC</span>
+      </span>
+    </a>
       <div class="header-status">
         <div class="indicators">
           <span class="indicator"><i id="network-dot" class="network-dot" aria-hidden="true"></i><span id="network-label">RED</span></span>
@@ -405,14 +438,20 @@
     </header>
 
     <div class="content">
-      <section class="conversation" aria-label="Chat privado">
-        <div class="conversation-head"><strong>CANAL PRIVADO</strong><span>ENCRIPTADO · LOCAL</span></div>
+      <section class="conversation" aria-label="Secuencia de simulación">
+        <div class="conversation-head">
+          <div class="conversation-title"><strong>SECUENCIA</strong><span>SIMULA → DETÉN → COMPARA</span></div>
+          <div class="spin-controls" role="group" aria-label="Controles del giro">
+            <button id="start-spin" class="spin-button start" type="button">▶ Simular</button>
+            <button id="stop-spin" class="spin-button stop" type="button" disabled>■ Detener</button>
+          </div>
+        </div>
         <div id="chat-stream" class="chat-stream" aria-live="polite"></div>
         <div id="error-line" class="error-line" role="alert"></div>
         <form id="composer" class="composer" autocomplete="off">
           <button id="help-button" class="add-button" type="button" aria-label="Ayuda de comandos" title="Ayuda">+</button>
-          <label class="visually-hidden" for="message-input">Escribe «ok» para iniciar, «ok» otra vez para detener, o un número real del 0 al 36</label>
-          <input id="message-input" class="message-input" name="message" maxlength="160" placeholder="Escribe «ok» o un número real (0–36)…">
+          <label class="visually-hidden" for="message-input">Escribe «ok» para iniciar o detener, o registra el resultado real de 0 a 36</label>
+          <input id="message-input" class="message-input" name="message" maxlength="160" placeholder="Escribe el resultado real (0–36)…">
           <button class="send-button" type="submit" aria-label="Enviar mensaje" title="Enviar">➤</button>
         </form>
       </section>
@@ -447,15 +486,20 @@
           <div id="real-list" class="number-list"><span class="list-empty">Sin registros reales</span></div>
         </section>
 
+        <section class="data-card results-card" aria-live="polite">
+          <div class="data-heading"><span class="section-label">ÚLTIMAS COMPARACIONES</span><span id="result-count" class="data-count">0</span></div>
+          <div id="result-list" class="results-list"><span class="list-empty">Detén un giro y envía el resultado real (0–36).</span></div>
+        </section>
+
         <section class="stats-card" aria-label="Estadísticas de aciertos">
           <div><div class="stats-main" id="hit-count">0 / 0</div><div class="stats-sub">ACIERTOS / INTENTOS</div></div>
-          <div class="chance"><strong>13,5 %</strong><br>azar (5/37)</div>
+          <div class="chance"><strong id="hit-rate">0 %</strong><br>aciertos<br>azar: 13,5 %</div>
         </section>
       </aside>
     </div>
 
     <footer class="bottomline">
-      <span>Experimento: no predice una ruleta real</span>
+      <span>Simulación aleatoria; no predice una ruleta real.</span>
       <span id="save-state" class="save-state">HISTORIAL LOCAL</span>
     </footer>
 
@@ -550,7 +594,7 @@
         const sector = state.currentSector;
         $("#sector-source").textContent = sector
           ? `${sector.source} · CENTRO ${sector.center} · ${timeLabel(sector.time)}`
-          : "SIN GIROS · ESPERANDO «OK»";
+          : "SIN GIROS · ESPERANDO SIMULACIÓN";
         $("#sector-slots").innerHTML = sector
           ? sector.numbers.map((number, index) => `<span class="sector-slot${index === 2 ? " center" : ""}">${number}</span>`).join("")
           : '<span class="sector-placeholder">El sector aparecerá al detener la simulación.</span>';
@@ -559,7 +603,7 @@
       function renderMessages() {
         const stream = $("#chat-stream");
         if (!state.messages.length) {
-          stream.innerHTML = '<div class="empty-chat">Canal listo.<br>Escribe <strong>ok</strong> o <strong>ya</strong> para lanzar la bola; repítelo para detener.</div>';
+          stream.innerHTML = '<div class="empty-chat">Inicia la simulación con el botón <strong>Simular</strong>, detenla cuando quieras y envía el resultado real (0–36) para comparar cada giro.</div>';
           return;
         }
         stream.innerHTML = state.messages.map((message) => {
@@ -576,6 +620,21 @@
           : `<span class="list-empty">${isReal ? "Sin registros reales" : "Sin resultados todavía"}</span>`;
       }
 
+      function renderResults() {
+        const comparisons = state.spins.filter((spin) => Number.isInteger(spin.number) && Number.isInteger(spin.actual));
+        const latest = comparisons.slice(-5).reverse();
+        $("#result-count").textContent = `${latest.length} / ${comparisons.length}`;
+        $("#result-list").innerHTML = latest.length
+          ? latest.map((spin) => {
+            const hit = spin.hit === true;
+            const sector = Array.isArray(spin.sector?.numbers)
+              ? spin.sector.numbers.map((number) => escapeHtml(number)).join(" · ")
+              : "—";
+            return `<article class="result-row"><div class="result-top"><div class="result-numbers">REAL ${escapeHtml(spin.actual)} <span>· SIM ${escapeHtml(spin.number)}</span></div><span class="result-outcome ${hit ? "hit" : "miss"}">${hit ? "COINCIDE" : "NO COINCIDE"}</span></div><div class="result-bottom"><span class="result-sector">Sector: ${sector}</span></div></article>`;
+          }).join("")
+          : '<span class="list-empty">Detén un giro y envía el resultado real (0–36).</span>';
+      }
+
       function renderHistory() {
         const completed = state.spins.filter((spin) => Number.isInteger(spin.number)).slice().reverse();
         $("#history-list").innerHTML = completed.length
@@ -590,9 +649,16 @@
         const completed = state.spins.filter((spin) => Number.isInteger(spin.number));
         renderNumbers("#sim-list", completed.slice(-5).reverse().map((spin) => spin.number), false);
         renderNumbers("#real-list", state.realNumbers.slice(-5).reverse(), true);
+        renderResults();
         $("#sim-count").textContent = `${Math.min(completed.length, 5)} / ${completed.length}`;
         $("#real-count").textContent = `${Math.min(state.realNumbers.length, 5)} / ${state.realNumbers.length}`;
         $("#hit-count").textContent = `${state.hits} / ${state.attempts}`;
+        const hitRate = state.attempts ? (state.hits * 100 / state.attempts).toFixed(1).replace(".", ",") : "0";
+        $("#hit-rate").textContent = `${hitRate} %`;
+        $("#start-spin").disabled = status !== "LISTO" || state.awaitingActual;
+        $("#start-spin").textContent = state.awaitingActual ? "Espera el resultado" : "▶ Simular";
+        $("#stop-spin").disabled = status !== "GIRANDO";
+        $("#stop-spin").textContent = status === "DETENIENDO" ? "Deteniendo…" : "■ Detener";
         $("#state-label").textContent = status;
         $("#state-label").className = `state-label ${status === "GIRANDO" ? "spinning" : status === "DETENIENDO" ? "stopping" : ""}`;
         $("#state-dot").className = `state-dot ${status === "GIRANDO" ? "spinning" : status === "DETENIENDO" ? "stopping" : ""}`;
@@ -781,11 +847,13 @@
       }
 
       $("#composer").addEventListener("submit", handleSubmit);
+      $("#start-spin").addEventListener("click", startSpin);
+      $("#stop-spin").addEventListener("click", stopSpin);
       $("#history-toggle").addEventListener("click", () => { historyOpen = true; renderHistory(); });
       $("#history-close").addEventListener("click", () => { historyOpen = false; renderHistory(); });
       $("#help-button").addEventListener("click", () => {
         currentError = "";
-      addSystemMessage("COMANDOS: «ok» o «ya» inicia el giro; repítelo para detener. La bola se simula en la rueda completa, sin un número o sector elegido de antemano. Después, envía el resultado real (0–36) para compararlo con los cinco números alrededor de donde se detuvo la simulación.");
+      addSystemMessage("SECUENCIA: inicia con «Simular» o escribe «ok»; detén con «Detener» o «ok» otra vez. Después envía un resultado real (0–36). Cada resultado se compara una sola vez con los cinco números del sector simulado y queda guardado en este dispositivo.");
         $("#message-input").focus();
       });
       window.addEventListener("online", updateNetwork);

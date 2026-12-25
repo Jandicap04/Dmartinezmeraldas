@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/retro-sync",
+      "destination": "/retro-sync.html"
+    },
+    {
+      "source": "/retro-sync.html",
+      "destination": "/retro-sync.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
