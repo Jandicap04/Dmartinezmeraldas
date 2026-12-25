@@ -202,6 +202,7 @@ img { display: block; max-width: 100%; }
 .theme-dark .product-badge { background: #27382e; }
 .theme-dark .story-copy > p:not(.eyebrow), .theme-dark .footer-brand p { color: #bbc3b9; }
 .theme-dark .brand img, .theme-dark .footer-brand img { mix-blend-mode: screen; }
+.store:not(.theme-dark) .brand img, .store:not(.theme-dark) .footer-brand img { mix-blend-mode: multiply; }
 
 @media (max-width: 850px) {
   .site-header { padding: 0 5%; }

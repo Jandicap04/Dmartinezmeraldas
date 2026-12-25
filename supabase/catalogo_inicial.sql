@@ -5,10 +5,10 @@ insert into public.productos (
   nombre, referencia, categoria, precio, descripcion, unidades, visible
 )
 values
-  ('Aretes', 'DM-ARETES-001', 'aretes', 0, 'Borrador: completa el precio, las existencias y la descripción desde el administrador.', 0, false),
-  ('Topitos', 'DM-TOPITOS-001', 'aretes', 0, 'Borrador: completa el precio, las existencias y la descripción desde el administrador.', 0, false),
-  ('Manilla', 'DM-MANILLA-001', 'pulseras', 0, 'Borrador: completa el precio, las existencias y la descripción desde el administrador.', 0, false),
-  ('Cadena', 'DM-CADENA-001', 'collares', 0, 'Borrador: completa el precio, las existencias y la descripción desde el administrador.', 0, false)
+  ('Aretes', 'DM-ARETES-001', 'aretes', 0, 'Aretes de diseño elegante y versátil, pensados para aportar un detalle especial tanto a tus días cotidianos como a ocasiones únicas.', 0, false),
+  ('Topitos', 'DM-TOPITOS-001', 'aretes', 0, 'Topitos delicados y fáciles de combinar, ideales para llevar un toque sutil de brillo todos los días.', 0, false),
+  ('Manilla', 'DM-MANILLA-001', 'pulseras', 0, 'Manilla de estilo delicado que complementa tu look y luce especial sola o acompañada de otras piezas.', 0, false),
+  ('Cadena', 'DM-CADENA-001', 'collares', 0, 'Cadena versátil y atemporal, perfecta para lucir por sí sola o acompañar tu dije favorito.', 0, false)
 on conflict (referencia) do nothing;
 
 insert into public.fotos_producto (producto_id, url, orden)
