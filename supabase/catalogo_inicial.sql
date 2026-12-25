@@ -1,20 +1,20 @@
--- Catálogo inicial: un producto borrador por cada imagen.
--- Ejecuta esquema.sql primero. Completa precio y existencias antes de publicar.
+-- Catálogo inicial: un producto visible por cada imagen.
+-- Ejecuta esquema.sql primero. Completa precio y existencias desde el administrador.
 
 insert into public.productos (
   nombre, referencia, categoria, precio, descripcion, unidades, visible
 )
 values
-  ('Aretes Esmeralda Oval', 'DM-ARETES-001', 'aretes', 0, 'Aretes con una piedra verde ovalada en un engaste delicado, ideales para sumar un detalle de color a tu día.', 0, false),
-  ('Aretes Halo', 'DM-ARETES-002', 'aretes', 0, 'Aretes de silueta geométrica con una piedra verde al centro y pequeños detalles brillantes alrededor.', 0, false),
-  ('Aretes Luna', 'DM-ARETES-003', 'aretes', 0, 'Diseño curvo con una piedra verde central que aporta un toque distintivo y elegante.', 0, false),
-  ('Aretes Corazón', 'DM-ARETES-004', 'aretes', 0, 'Aretes en forma de corazón con una piedra verde central y detalles luminosos en el contorno.', 0, false),
-  ('Dije Pavo Real', 'DM-DIJE-001', 'dijes', 0, 'Dije con diseño de pavo real, una piedra verde al centro y detalles calados que realzan su forma.', 0, false),
-  ('Topitos Flor', 'DM-TOPITOS-001', 'aretes', 0, 'Topitos con diseño floral, piedra verde central y pequeños detalles brillantes.', 0, false),
-  ('Conjunto Esmeralda', 'DM-JUEGO-001', 'accesorios', 0, 'Conjunto coordinado de cadena, dije y topitos con detalles verdes y brillantes.', 0, false),
-  ('Manilla Tejida', 'DM-MANILLA-001', 'pulseras', 0, 'Manilla tejida en tonos oscuros con cuentas metálicas y un detalle verde central.', 0, false),
-  ('Manilla Esmeralda', 'DM-MANILLA-002', 'pulseras', 0, 'Manilla de eslabones con una piedra verde de forma geométrica como protagonista.', 0, false),
-  ('Collar Medallón', 'DM-CADENA-001', 'collares', 0, 'Cadena delicada con dije redondo de piedra verde y detalles brillantes, acompañada de topitos a juego.', 0, false)
+  ('Aretes Esmeralda Oval', 'DM-ARETES-001', 'aretes', 0, 'Aretes con una piedra verde ovalada en un engaste delicado, ideales para sumar un detalle de color a tu día.', 0, true),
+  ('Aretes Halo', 'DM-ARETES-002', 'aretes', 0, 'Aretes de silueta geométrica con una piedra verde al centro y pequeños detalles brillantes alrededor.', 0, true),
+  ('Aretes Luna', 'DM-ARETES-003', 'aretes', 0, 'Diseño curvo con una piedra verde central que aporta un toque distintivo y elegante.', 0, true),
+  ('Aretes Corazón', 'DM-ARETES-004', 'aretes', 0, 'Aretes en forma de corazón con una piedra verde central y detalles luminosos en el contorno.', 0, true),
+  ('Dije Pavo Real', 'DM-DIJE-001', 'dijes', 0, 'Dije con diseño de pavo real, una piedra verde al centro y detalles calados que realzan su forma.', 0, true),
+  ('Topitos Flor', 'DM-TOPITOS-001', 'aretes', 0, 'Topitos con diseño floral, piedra verde central y pequeños detalles brillantes.', 0, true),
+  ('Conjunto Esmeralda', 'DM-JUEGO-001', 'accesorios', 0, 'Conjunto coordinado de cadena, dije y topitos con detalles verdes y brillantes.', 0, true),
+  ('Manilla Tejida', 'DM-MANILLA-001', 'pulseras', 0, 'Manilla tejida en tonos oscuros con cuentas metálicas y un detalle verde central.', 0, true),
+  ('Manilla Esmeralda', 'DM-MANILLA-002', 'pulseras', 0, 'Manilla de eslabones con una piedra verde de forma geométrica como protagonista.', 0, true),
+  ('Collar Medallón', 'DM-CADENA-001', 'collares', 0, 'Cadena delicada con dije redondo de piedra verde y detalles brillantes, acompañada de topitos a juego.', 0, true)
 on conflict (referencia) do nothing;
 
 insert into public.fotos_producto (producto_id, url, orden)

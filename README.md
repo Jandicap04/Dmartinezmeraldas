@@ -15,7 +15,7 @@ Tienda en React + Vite con catálogo, búsqueda, categorías, fichas de producto
 
    La clave publicable (antes llamada `anon`) puede estar en el frontend; nunca pongas una clave `service_role` en variables `VITE_` ni la publiques.
 
-4. En Supabase, abre **SQL Editor** y ejecuta [`supabase/esquema.sql`](./supabase/esquema.sql). Después ejecuta [`supabase/catalogo_inicial.sql`](./supabase/catalogo_inicial.sql) para cargar diez productos ocultos, uno por imagen. Completa precio y existencias desde el administrador antes de publicarlos. Luego crea tu usuario desde **Authentication → Users**.
+4. En Supabase, abre **SQL Editor** y ejecuta [`supabase/esquema.sql`](./supabase/esquema.sql). Después ejecuta [`supabase/catalogo_inicial.sql`](./supabase/catalogo_inicial.sql) para cargar diez productos visibles, uno por imagen. Completa precio y existencias desde el administrador; mientras el precio esté en cero, la tienda muestra «Consultar precio» y permite preguntar por WhatsApp. Luego crea tu usuario desde **Authentication → Users**.
 5. Autoriza ese usuario como administrador ejecutando en SQL Editor, con su correo real:
 
    ```sql
