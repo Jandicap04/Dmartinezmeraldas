@@ -1,6 +1,15 @@
 -- Esquema inicial para D’Martínez Esmeraldas.
 -- Ejecuta este archivo en el SQL Editor de tu proyecto Supabase.
 
+-- El trigger existente de Auth crea una fila de perfil al registrar usuarios.
+create table if not exists public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  full_name text not null default '',
+  email text
+);
+
+alter table public.profiles enable row level security;
+
 create table if not exists public.administradores (
   usuario_id uuid primary key references auth.users (id) on delete cascade,
   creado_en timestamptz not null default now()

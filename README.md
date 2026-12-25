@@ -34,4 +34,4 @@ Tienda en React + Vite con catálogo, búsqueda, categorías, fichas de producto
 
 ## Tablas y seguridad
 
-El esquema define `productos`, `fotos_producto`, `configuracion_tienda` y `administradores`, con políticas RLS para lectura pública solo de productos visibles y escritura exclusiva de administradores. También crea el bucket público `productos`, limitado a imágenes JPG, PNG y WebP de hasta 5 MB. El SQL está en español y puede ejecutarse más de una vez.
+El esquema define `profiles` para el trigger de creación de usuarios ya presente en Supabase (con RLS y sin acceso público), además de `productos`, `fotos_producto`, `configuracion_tienda` y `administradores`. Las políticas permiten lectura pública solo de productos visibles y escritura exclusiva de administradores. También crea el bucket público `productos`, limitado a imágenes JPG, PNG y WebP de hasta 5 MB. El SQL está en español y puede ejecutarse más de una vez.
